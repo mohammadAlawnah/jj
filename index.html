@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1120" />
+    <meta
+      name="description"
+      content="WeatherSense — real-time weather monitoring, temperature prediction and Big Data pipeline analytics across 20 US cities."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>WeatherSense · Weather Intelligence</title>
+    <script>
+      // Apply the stored theme before paint to avoid a flash of the wrong palette.
+      try {
+        var stored = localStorage.getItem('weathersense.preferences')
+        var theme = stored ? JSON.parse(stored).theme : 'dark'
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme
+        }
+      } catch (_) {
+        /* first visit — keep the dark default from the html attribute */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
